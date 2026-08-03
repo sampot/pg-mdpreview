@@ -1,0 +1,6 @@
+{
+  "name": "Markdown 預覽",
+  "entry": "index.html",
+  "toolKinds": ["viewer:markdown"],
+  "toolGlobs": ["*.md", "*.markdown", "*.mdx", "README*", "CHANGELOG*", "LICENSE*"]
+}

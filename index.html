@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta
+      name="description"
+      content="Markdown 預覽：GitHub Flavored、Mermaid、數學公式。可掛成 Playgrounds 工具檢視工作沙盒的 .md。"
+    />
+    <title>Markdown 預覽</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css"
+      crossorigin="anonymous"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="top">
+        <div class="brand">
+          <strong>Markdown 預覽</strong>
+          <span id="path-label" class="path" title="授權路徑">—</span>
+        </div>
+        <div class="actions">
+          <span id="mode-label" class="mode" title="模式"></span>
+          <button type="button" id="btn-sample" class="ghost" hidden>
+            載入範例
+          </button>
+          <button type="button" id="btn-reload" class="ghost" title="重新載入">
+            重新載入
+          </button>
+          <button type="button" id="btn-save" class="primary" disabled hidden>
+            儲存
+          </button>
+          <button type="button" id="btn-close" class="ghost" title="關閉工具" hidden>
+            關閉
+          </button>
+        </div>
+      </header>
+
+      <div class="tabs" role="tablist" aria-label="檢視模式">
+        <button
+          type="button"
+          class="tab active"
+          role="tab"
+          id="tab-preview"
+          aria-selected="true"
+          aria-controls="panel-preview"
+          data-tab="preview"
+        >
+          預覽
+        </button>
+        <button
+          type="button"
+          class="tab"
+          role="tab"
+          id="tab-source"
+          aria-selected="false"
+          aria-controls="panel-source"
+          data-tab="source"
+        >
+          原文
+        </button>
+      </div>
+
+      <p id="status" class="status" role="status"></p>
+
+      <div class="panels">
+        <section
+          id="panel-preview"
+          class="panel"
+          role="tabpanel"
+          aria-labelledby="tab-preview"
+        >
+          <article id="preview" class="preview markdown-body"></article>
+        </section>
+        <section
+          id="panel-source"
+          class="panel"
+          role="tabpanel"
+          aria-labelledby="tab-source"
+          hidden
+        >
+          <textarea
+            id="editor"
+            class="editor"
+            spellcheck="false"
+            placeholder="貼上 Markdown，或掛載工具後載入授權檔…"
+          ></textarea>
+        </section>
+      </div>
+    </div>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
