@@ -199,16 +199,19 @@ btnSample.addEventListener("click", () => {
 });
 
 void loadGrantAndFile().catch((e) => {
-  const code = e && typeof e === "object" && "code" in e ? e.code : "";
-  if (code === "tool_inactive" || /env\.TOOL|工具/.test(String(e.message))) {
-    bootStandalone();
+  const code = e && typeof e === "object" && "code" in e ? String(e.code) : "";
+  const msg = e instanceof Error ? e.message : String(e);
+  const standaloneHint =
+    code === "tool_inactive" ||
+    code === "not_found" ||
+    /env\.TOOL|工具|Not Found|404/i.test(msg);
+  bootStandalone();
+  if (standaloneHint) {
     setStatus("standalone：可貼上 Markdown；掛成工具後可開工作沙盒的 .md");
     return;
   }
-  bootStandalone();
   setStatus(
-    (e instanceof Error ? e.message : String(e)) +
-      "（已改本機試寫；要用工具請從遊樂場「用沙盒開啟」掛載）",
+    msg + "（已改本機試寫；要用工具請從遊樂場「用沙盒開啟」掛載）",
     true
   );
 });
