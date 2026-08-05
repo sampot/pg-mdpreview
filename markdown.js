@@ -115,7 +115,7 @@ GitHub Flavored Markdown、**Mermaid**、與數學公式（KaTeX）。
 | --- | --- |
 | 任務清單 | - [x] 打勾 |
 | 刪除線 | ~~舊稿~~ |
-| 自動連結 | https://samkuo.me/playgrounds/ |
+| 自動連結 | https://play.samkuo.me/ |
 
 \`\`\`js
 console.log("fenced code");
